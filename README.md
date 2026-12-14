@@ -9,7 +9,7 @@ Find songs that *feel* like a song you love, even when they come from a complete
 
 ## How it works
 
-Every song is described by 8 audio features from Spotify's dataset: tempo, energy, loudness, danceability, valence (dark → happy), acousticness, instrumentalness and speechiness. Two songs are "similar" when they are close together in that 8-dimensional space.
+Every song is described by 8 audio features from a third-party dataset of Spotify track data: tempo, energy, loudness, danceability, valence (dark → happy), acousticness, instrumentalness and speechiness. Two songs are "similar" when they are close together in that 8-dimensional space.
 
 1. **Standardize every feature** (z-score). Tempo runs from 50 to 220 while energy runs from 0 to 1, so without this step tempo would drown out everything else. After standardizing, a weight of 2 really means "twice as important".
 2. **Weight the features.** Tempo, energy and acousticness count most, loudness next. Speechiness and danceability are kept low on purpose, because they work as hidden genre signals (rap scores high on both) and would trap results inside one genre — raising danceability measurably pushed the golden pairs from the top 3.6% to the top 12%.
@@ -45,7 +45,7 @@ cd VibeMatcher
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-streamlit run SpotifyVibeMatcher.py
+streamlit run app.py
 ```
 
 Run the tests with `pip install -r requirements-dev.txt` and then `pytest`.
@@ -53,6 +53,10 @@ Run the tests with `pip install -r requirements-dev.txt` and then `pytest`.
 ## Data
 
 Kaggle's Spotify dataset: about 586,000 tracks released up to 2021 (about 575,000 remain after dropping rows with missing genres or a broken tempo of 0), plus their artists, stored as `tracks.zip` and `artists.zip`. Spotify closed its audio-features API to new apps in late 2024, so the project uses this static dataset instead of live data.
+
+## Disclaimer
+
+VibeMatcher is an independent learning project. It is not affiliated with, endorsed by, or sponsored by Spotify. It does not use the Spotify Web API: the data is a static third-party dataset from Kaggle, and the player is Spotify's public embed. All Spotify content and trademarks belong to their owners.
 
 ## Tech stack
 

@@ -106,6 +106,7 @@ def main():
     2. בחרו באיזה ז'אנר תרצו המלצות
     3. קבלו חמישה שירים עם אותו וייב, ולכל אחד הסבר למה הוא נבחר 🎶
     """)
+    st.caption("פרויקט לימודי עצמאי. לא קשור ל-Spotify ולא מאושר על ידה.")
     st.markdown("---")
 
     st.session_state.setdefault("song", "Do I Wanna Know Arctic Monkeys")

@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-APP = Path(__file__).resolve().parents[1] / "SpotifyVibeMatcher.py"
+APP = Path(__file__).resolve().parents[1] / "app.py"
 RECOMMENDER = Path(__file__).resolve().parents[1] / "recommender.py"
 
 
